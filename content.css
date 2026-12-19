@@ -1,0 +1,68 @@
+/* ===== Blur Anywhere — content styles ===== */
+
+.blur-region {
+  filter: blur(8px) !important;
+  transition: filter 0.2s ease !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+/* small marker so users know an element is blurable */
+.blur-region::after {
+  content: '•';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* full-screen overlay shown while selecting an area */
+#blur-selector-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(15, 23, 42, 0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #ffffff;
+  cursor: crosshair;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#blur-selector-overlay .overlay-instructions {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 16px 22px;
+  backdrop-filter: blur(6px);
+  max-width: 420px;
+}
+
+#blur-selector-overlay .overlay-instructions strong {
+  color: #818cf8;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+#blur-selector-overlay .overlay-instructions p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* selection rectangle drawn by the user */
+#blur-selection-rect {
+  display: none;
+}
