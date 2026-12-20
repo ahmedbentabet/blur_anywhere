@@ -93,6 +93,11 @@ After pulling new changes:
 └── imgs/           # README preview image
 ```
 
+## Built With
+
+- Vanilla JavaScript, HTML, and CSS (Manifest V3)
+- **Gemini Helium (High)** via Antigravity
+
 ## License
 
 Add a license of your choice (e.g., [MIT](https://choosealicense.com/licenses/mit/)).
