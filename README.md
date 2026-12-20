@@ -100,4 +100,4 @@ After pulling new changes:
 
 ## License
 
-Add a license of your choice (e.g., [MIT](https://choosealicense.com/licenses/mit/)).
+[MIT](https://choosealicense.com/licenses/mit/)
