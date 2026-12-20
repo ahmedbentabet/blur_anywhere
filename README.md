@@ -2,6 +2,10 @@
 
 A lightweight Manifest V3 browser extension for hiding sensitive content on any webpage — ideal for screen sharing, demos, recordings, and screenshots.
 
+<p align="center">
+  <img src="imgs/blur_anywhere.png" alt="Blur Anywhere popup" width="340">
+</p>
+
 ## Features
 
 - **Two selection modes**
@@ -85,7 +89,8 @@ After pulling new changes:
 ├── popup.html      # Extension popup markup
 ├── popup.css       # Popup styles
 ├── popup.js        # Popup controls and region management
-└── icons/          # Extension icons (16, 48, 128 px)
+├── icons/          # Extension icons (16, 48, 128 px)
+└── imgs/           # README preview image
 ```
 
 ## License
