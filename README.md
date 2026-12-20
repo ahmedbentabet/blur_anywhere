@@ -23,7 +23,7 @@ Since this extension is not yet published on the Chrome Web Store, load it as an
 
 1. **Download or clone this repository:**
    ```bash
-   git clone https://github.com/<your-username>/blur_anywhere.git
+   git clone https://github.com/ahmedbentabet/blur_anywhere.git
    cd blur_anywhere
    ```
    *(Or click **Code → Download ZIP** on GitHub and unzip it.)*
