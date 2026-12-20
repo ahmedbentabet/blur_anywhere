@@ -14,19 +14,57 @@
         <h1>Blur Anywhere</h1>
         <p class="tagline">Blur anything. Hover to reveal.</p>
       </div>
+      <span class="status-pill off" id="statusPill">OFF</span>
     </div>
 
-    <div class="status" id="status" style="display:none">
-      Select mode: <span id="modeText">OFF</span>
+    <div class="notice" id="notice" hidden></div>
+
+    <div class="mode-switch" role="group" aria-label="Selection mode">
+      <button type="button" class="mode-btn active" id="modeAreaBtn" data-mode="area">Drag Area</button>
+      <button type="button" class="mode-btn" id="modeElementBtn" data-mode="element">Pick Element</button>
     </div>
 
-    <button id="toggleBtn" class="btn primary">Enable Select Mode</button>
-    <button id="clearBtn" class="btn danger">Clear blurs on this site</button>
+    <button id="toggleBtn" class="btn primary">
+      <span>Select Area to Blur</span>
+      <kbd>Alt+Shift+B</kbd>
+    </button>
 
-    <div class="hint">
-      Click an element on the page to blur it. Your choice is saved for this site,
-      so it stays blurred every time you come back. Hover a blurred part to reveal it.
+    <div class="card">
+      <div class="control-row">
+        <label for="pauseToggle" class="control-label">
+          <span>Reveal all blurs</span>
+          <span class="control-sub">Temporarily pause without deleting</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="pauseToggle">
+          <span class="slider-toggle"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label for="strengthRange" class="control-label">Blur strength</label>
+          <span class="strength-value" id="strengthValue">8px</span>
+        </div>
+        <input type="range" id="strengthRange" min="2" max="30" step="1" value="8">
+      </div>
     </div>
+
+    <div class="card regions-card">
+      <div class="regions-header">
+        <span class="regions-title">Active blurs <span class="badge" id="regionCount">0</span></span>
+        <button id="clearBtn" class="btn-link danger" disabled>Clear all</button>
+      </div>
+      <div id="regionsList" class="regions-list">
+        <div class="empty-state">No blurs active here yet.</div>
+      </div>
+    </div>
+
+    <p class="hint">
+      Element blurs follow the HTML element across all pages on this site. Area blurs stay on this page. Press <kbd>Tab</kbd> to switch modes, <kbd>↑↓</kbd> for parent/child, or <kbd>Shift</kbd> for multi-select.
+    </p>
   </div>
   <script src="popup.js"></script>
 </body>

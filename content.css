@@ -1,33 +1,150 @@
 /* ===== Blur Anywhere — content styles ===== */
 
-.blur-region {
-  filter: blur(8px) !important;
-  transition: filter 0.2s ease !important;
-  cursor: pointer !important;
-  position: relative !important;
+/* Blurred overlay rectangle (always click-through; hover tracked via pointer coords) */
+.blur-rect,
+.blur-scroll-overlay {
+  position: fixed;
+  box-sizing: border-box;
+  z-index: 2147483646;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  border-radius: 4px;
+  backdrop-filter: blur(var(--blur-anywhere-strength, 8px));
+  -webkit-backdrop-filter: blur(var(--blur-anywhere-strength, 8px));
+  opacity: 1;
+  will-change: opacity;
+  contain: layout style size;
 }
 
-/* small marker so users know an element is blurable */
-.blur-region::after {
-  content: '•';
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 14px;
-  line-height: 1;
+/* Instant GPU-composited reveal on hover (no transition, zero layout thrash) */
+.blur-rect.blur-revealed,
+.blur-scroll-overlay.blur-revealed,
+html.blur-anywhere-paused .blur-rect,
+html.blur-anywhere-paused .blur-scroll-overlay {
+  opacity: 0;
+}
+
+/* Highlighted when hovering a saved region in the popup */
+.blur-rect.blur-highlighted,
+.blur-scroll-overlay.blur-highlighted {
+  opacity: 1 !important;
+  background: rgba(99, 102, 241, 0.24);
+  border: 2px solid #818cf8;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+/* Blurred HTML element (scrolls and resizes natively with the page) */
+.blur-anywhere-el {
+  filter: blur(var(--blur-anywhere-strength, 8px)) !important;
+  transition: none !important;
+  will-change: filter;
+}
+
+/* Native 0ms CSS hover reveal; just-added stays blurred until first pointerleave */
+.blur-anywhere-el:hover:not(.blur-el-just-added),
+html.blur-anywhere-paused .blur-anywhere-el {
+  filter: none !important;
+}
+
+.blur-anywhere-el.blur-el-highlighted {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Crosshair cursor while picking an HTML element */
+html.blur-anywhere-picking,
+html.blur-anywhere-picking * {
+  cursor: crosshair !important;
+}
+
+/* Floating top banner in element-pick mode (click-through) */
+#blur-element-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
   pointer-events: none;
   user-select: none;
-  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  white-space: nowrap;
 }
 
-/* full-screen overlay shown while selecting an area */
+#blur-element-banner strong {
+  color: #a5b4fc;
+}
+
+#blur-element-banner kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  color: #f8fafc;
+}
+
+/* Hover highlight preview box for element-pick mode */
+#blur-element-highlight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: 2px solid #818cf8;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.16);
+  pointer-events: none;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  display: none;
+  will-change: transform, width, height;
+}
+
+#blur-element-highlight .blur-element-label {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+#blur-element-highlight.label-below .blur-element-label {
+  top: calc(100% + 4px);
+  left: 0;
+}
+
+/* Full-screen overlay shown while selecting an area */
 #blur-selector-overlay {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
   background: rgba(15, 23, 42, 0.35);
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -37,19 +154,28 @@
   text-align: center;
   padding: 24px;
   box-sizing: border-box;
+  user-select: none;
 }
 
 #blur-selector-overlay .overlay-instructions {
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
   padding: 16px 22px;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   max-width: 420px;
+  pointer-events: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.12s ease;
+}
+
+#blur-selector-overlay.is-dragging .overlay-instructions {
+  opacity: 0;
 }
 
 #blur-selector-overlay .overlay-instructions strong {
-  color: #818cf8;
+  color: #a5b4fc;
   display: block;
   margin-bottom: 6px;
   font-size: 15px;
@@ -62,7 +188,50 @@
   line-height: 1.5;
 }
 
-/* selection rectangle drawn by the user */
+#blur-selector-overlay .overlay-instructions kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  color: #f8fafc;
+}
+
+/* Selection rectangle drawn by the user */
 #blur-selection-rect {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: 2px solid #818cf8;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.16);
+  pointer-events: none;
+  z-index: 2147483647;
+  box-sizing: border-box;
   display: none;
+  will-change: transform, width, height;
+}
+
+#blur-selection-rect .blur-selection-size {
+  position: absolute;
+  right: 0;
+  bottom: -24px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#blur-selection-rect.size-inside .blur-selection-size {
+  bottom: 4px;
+  right: 4px;
 }

@@ -1,16 +1,27 @@
 {
   "manifest_version": 3,
   "name": "Blur Anywhere",
-  "version": "1.0",
-  "description": "Blur any part of any page. Hover to reveal. Selections are saved per site.",
-  "permissions": ["storage", "tabs", "scripting", "webNavigation"],
+  "version": "1.1",
+  "description": "Blur any part of any page. Hover to reveal instantly. Selections are saved per page.",
+  "permissions": ["storage", "tabs", "scripting"],
   "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-select": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Toggle area selection mode to blur"
     }
   },
   "content_scripts": [
